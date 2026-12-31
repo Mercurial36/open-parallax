@@ -32,3 +32,36 @@ for(let n=5;n<=32;n++)for(const f of n<=10?['8','5','16']:['5','16']){
  }
 }
 console.log('Geometry passed');
+
+// Exercise the same geometry functions as the offline Lab.
+const lab=html.slice(html.indexOf('function knot('),html.indexOf('function renderLab('));
+const {knot,prison,transport,shell,variable}=Function(`
+ const {sin,cos,PI,min,max,abs}=Math,T=2*PI;
+ const lerp=(a,b,t)=>a+(b-a)*t,clamp=x=>min(1,max(0,x));
+ ${lab}
+ return {knot,prison,transport,shell,variable};
+`)();
+const near=(a,b)=>assert(Math.abs(a-b)<1e-9);
+const length=v=>Math.hypot(...v);
+const distance=(a,b)=>length(a.map((x,i)=>x-b[i]));
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+for(let i=0;i<=300;i++){
+ const t=i/300,[point,arrow]=transport(t);
+ near(length(point),1);near(length(arrow),1);near(dot(point,arrow),0);
+ const [x,,,w]=prison(t,1);
+ if(Math.abs(x-1)<.02)near(w,1);
+ near(length(knot(2*Math.PI*t,1)),1);
+ near(knot(2*Math.PI*t,1)[3],0);
+}
+near(dot(transport(0)[1],transport(1)[1]),0);
+near(distance(transport(0)[0],transport(1)[0]),0);
+for(let i=0;i<=40;i++){
+ const p=i/40;
+ near(distance(knot(0,p),knot(2*Math.PI,p)),0);
+ const curve=Array.from({length:100},(_,j)=>knot(2*Math.PI*j/100,p));
+ // Sampled regression check for collisions between separated strands.
+ for(let j=0;j<100;j++)for(let k=j+4;k<Math.min(100,j+97);k++)assert(distance(curve[j],curve[k])>.001);
+}
+near(shell(3,.01),.029701);near(shell(1000,.01),1-.99**1000);
+near(variable(Math.PI/4,.4),0);assert(variable(0,.4)>0&&variable(Math.PI/2,.4)<0);
+console.log('Lab checks passed');

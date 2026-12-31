@@ -1,12 +1,33 @@
 # Open Parallax
 
-Explore 4 to 32 dimensions in two ways. Walk through a curved space as a three-dimensional observer, or examine a polytope from the outside.
+Explore geometry through ten interactive experiments, a first-person manifold viewer and a polytope explorer.
 
 ## Run locally
 
-Download the repository with **Code → Download ZIP**, extract it, and open **index.html** in a modern browser. Both modes run offline in one file. No build step or server is needed.
+Download the repository with **Code → Download ZIP**, extract it, and open **index.html** in a modern browser. All three modes run offline in one file. No build step or server is needed.
 
-Use **Dimensions** in the top bar to select a dimension. Switch between **Inside manifold** and **Polytopes** there. The viewing guide changes with the mode.
+The app opens in **Lab**. In **Inside manifold** and **Polytopes**, use **Dimensions** in the top bar to select 4D through 32D. The viewing guide changes with the mode.
+
+## Geometry Lab
+
+Open the **Lab** tab. Choose an experiment beside the diagram or below it on small screens. Press **Play** to run it, or move the slider to inspect a particular moment. Drag a 3D diagram to orbit it. Each experiment uses the dimension shown in its heading.
+
+| Experiment | What to look for |
+| --- | --- |
+| Dimensional prison | Compare the XYZ projection with the X–W path. The point passes the wall at a different W. |
+| Chirality reversal | A half-turn in XW reverses the orientation of a three-dimensional tripod. |
+| Unknot a trefoil | A fourth coordinate separates strands that appear to cross in three dimensions. |
+| Hypersphere transit | A 3D section grows from a point, shrinks and disappears. |
+| Double rotation | Two independent plane rotations can leave only the origin fixed. |
+| Toroidal universe | A single beacon appears along multiple sight lines in a flat three-torus. |
+| Parallel transport | An arrow follows a spherical triangle and returns rotated by 90°. |
+| Volume concentration | Compare the volume inside a radius with the fraction in an outer shell, up to 1,000 dimensions. |
+| Unroll a cylinder | Switch between the intrinsic map and the 3D embedding. Bending changes the chord length and preserves surface distances. |
+| Variable curvature | Trace a meridian across a surface whose Gaussian curvature changes sign. |
+
+The trefoil experiment uses an ideal curve. Its starting polar angle is 2t, its radius is 0.78 + 0.28 cos(3t), and its height is 0.32 sin(3t). First W rises to sin(t). During the change of height to cos(t), equal XY coordinates can occur only for distinct parameters separated by π. Their W values differ except when sin(t) vanishes, where their radii differ. Next the ZW pair uniquely identifies the parameter as XY changes to (sin(t), 0). Finally XZ identifies the parameter while W returns to zero.
+
+The surface experiments use a two-dimensional metric. The variable-curvature profile uses numerical integration for its displayed height and an analytic expression for its curvature. The torus shows paths up to 3.5 periods long.
 
 ## Inside Manifold
 
@@ -32,4 +53,4 @@ All six convex regular 4-polytopes are available in 4D. Simplices and cross-poly
 
 ## Geometry checks
 
-With Node.js installed, run `node test.cjs` from the repository root to check polytope counts, edge lengths, rotations and sections. Node.js is optional for viewing the app.
+With Node.js installed, run `node test.cjs` from the repository root to check polytope counts, edge lengths, rotations, sections and selected Lab calculations. Node.js is optional for viewing the app.
